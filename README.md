@@ -53,3 +53,10 @@ node set is not a usable interpolation basis.
 [-1, 1]. They are not the extrema of ``T_n`` (those include the endpoints
 +/-1). If you want the Chebyshev-Lobatto nodes, you have to build them
 yourself; this library deliberately ships only the Gauss nodes.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
